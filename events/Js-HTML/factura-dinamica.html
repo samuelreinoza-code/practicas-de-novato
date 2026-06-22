@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+     <style>
+        table, tr, th {
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura dinamica</title>
+</head>
+<body>
+    <h2>Factura de compra</h2>
+
+    <form id="miFormulario">
+        
+        <div style="margin-bottom: 13px;">
+
+            <label for="nombre">Producto:</label>
+            <input type="text" id="producto" name="nombre">
+        
+        </div>
+        
+        <div style="margin-bottom: 13px;">
+
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" max="7">
+        
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+
+            <label for="precio">Precio:</label>
+            <input type="number" id="precio" min="0" step="0.01" name="precio">
+
+        </div>
+        
+
+        <div  style="margin-bottom: 20px;">
+
+            <button type="submit" id="btn" style="margin-left: 65px;">Actualizar</button>
+        
+        </div>
+        
+
+    </form>
+
+
+    <table id="tabla" style="width: 25%;">
+
+        <tr>
+            <th>producto</th>
+            <th>cantidad</th>
+            <th>subtotal</th>
+            <th>total</th>
+        </tr>
+
+        <tbody id="cuerpoTabla">
+
+
+        </tbody>
+
+    </table>
+
+
+
+    <script>
+
+        const formulario = document.getElementById("miFormulario");
+        const cuerpoTabla = document.getElementById("cuerpoTabla");
+
+
+        formulario.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+
+                let producto = document.getElementById("producto").value;
+                let cantidad = document.getElementById("cantidad").value;
+                let precio = document.getElementById("precio").value;
+
+                let subTotal = (cantidad * precio)
+                let total = (subTotal * 0.16 + subTotal)
+
+                let nuevaFila = `
+                <tr>
+                <td>${producto}</td>
+                <td>${cantidad}</td>
+                <td>${subTotal}</td>
+                <td>${total}</td>
+                </tr>
+                `;
+                
+                cuerpoTabla.innerHTML += nuevaFila;
+                
+
+                
+            console.log("¡El formulario lo detuvimos");
+
+
+            console.log("producto capturado: ", producto);
+            console.log("cantidad capturado: ", cantidad);
+            console.log("precio capturado: ", precio);
+
+            console.log(subTotal)
+            console.log(total)
+        });
+        
+
+       
+    </script>
+</body>
+</html>
